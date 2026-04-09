@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Legal — DigiPahad</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ink: #0f0f0f;
+      --muted: #555;
+      --rule: #e2e2e2;
+      --accent: #1a56db;
+      --bg: #fafaf8;
+      --card: #ffffff;
+      --tag-bg: #eef2ff;
+      --tag-fg: #3451b2;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 16px;
+      line-height: 1.75;
+    }
+
+    /* ── Header ── */
+    header {
+      background: var(--card);
+      border-bottom: 1px solid var(--rule);
+      padding: 0 2rem;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .header-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+    }
+    .wordmark {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.4rem;
+      letter-spacing: -.5px;
+      color: var(--ink);
+      text-decoration: none;
+    }
+    .wordmark span { color: var(--accent); }
+    nav { display: flex; gap: 1.5rem; }
+    nav a {
+      font-size: .85rem;
+      font-weight: 500;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color .2s;
+    }
+    nav a:hover { color: var(--accent); }
+
+    /* ── Hero ── */
+    .hero {
+      background: var(--card);
+      border-bottom: 1px solid var(--rule);
+      padding: 4rem 2rem 3rem;
+    }
+    .hero-inner {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .badge {
+      display: inline-block;
+      background: var(--tag-bg);
+      color: var(--tag-fg);
+      font-size: .75rem;
+      font-weight: 600;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      padding: .3rem .75rem;
+      border-radius: 999px;
+      margin-bottom: 1.25rem;
+    }
+    .hero h1 {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(2rem, 4vw, 2.75rem);
+      line-height: 1.2;
+      letter-spacing: -.5px;
+      margin-bottom: 1rem;
+    }
+    .hero p {
+      color: var(--muted);
+      max-width: 600px;
+      font-size: 1.05rem;
+    }
+    .meta-row {
+      display: flex;
+      gap: 2rem;
+      margin-top: 1.75rem;
+      flex-wrap: wrap;
+    }
+    .meta-item { font-size: .85rem; color: var(--muted); }
+    .meta-item strong { color: var(--ink); font-weight: 600; }
+
+    /* ── Layout ── */
+    .layout {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 3rem 2rem 6rem;
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 3rem;
+      align-items: start;
+    }
+
+    /* ── Sidebar ── */
+    .sidebar {
+      position: sticky;
+      top: 80px;
+    }
+    .toc-title {
+      font-size: .7rem;
+      font-weight: 600;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: .75rem;
+    }
+    .toc { list-style: none; border-left: 2px solid var(--rule); }
+    .toc li a {
+      display: block;
+      padding: .35rem .75rem;
+      font-size: .85rem;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color .2s, border-color .2s;
+      border-left: 2px solid transparent;
+      margin-left: -2px;
+    }
+    .toc li a:hover,
+    .toc li a.active { color: var(--accent); border-left-color: var(--accent); }
+    .toc-section { margin-top: 1.5rem; }
+    .toc-section-label {
+      font-size: .7rem;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: #aaa;
+      padding: .35rem .75rem .1rem;
+    }
+
+    /* ── Content ── */
+    .content section { margin-bottom: 3.5rem; }
+    .doc-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.75rem;
+      letter-spacing: -.3px;
+      margin-bottom: 1.5rem;
+      padding-bottom: 1rem;
+      border-bottom: 2px solid var(--ink);
+    }
+    h2 {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.25rem;
+      margin-bottom: .75rem;
+      margin-top: 2rem;
+      color: var(--ink);
+    }
+    h3 {
+      font-size: .95rem;
+      font-weight: 600;
+      margin-bottom: .5rem;
+      margin-top: 1.25rem;
+      color: var(--ink);
+    }
+    p { color: #333; margin-bottom: .9rem; }
+    ul, ol { padding-left: 1.4rem; margin-bottom: .9rem; color: #333; }
+    li { margin-bottom: .4rem; }
+
+    .highlight-box {
+      background: var(--tag-bg);
+      border-left: 3px solid var(--accent);
+      padding: 1rem 1.25rem;
+      border-radius: 0 8px 8px 0;
+      margin: 1.25rem 0;
+      font-size: .95rem;
+    }
+    .highlight-box strong { color: var(--accent); }
+
+    .divider {
+      border: none;
+      border-top: 1px solid var(--rule);
+      margin: 3.5rem 0;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: .9rem;
+      margin: 1rem 0 1.5rem;
+    }
+    th {
+      background: #f4f4f2;
+      text-align: left;
+      padding: .6rem .85rem;
+      font-weight: 600;
+      font-size: .8rem;
+      text-transform: uppercase;
+      letter-spacing: .05em;
+      color: var(--muted);
+      border-bottom: 1px solid var(--rule);
+    }
+    td {
+      padding: .6rem .85rem;
+      border-bottom: 1px solid var(--rule);
+      color: #333;
+      vertical-align: top;
+    }
+    tr:last-child td { border-bottom: none; }
+
+    /* ── Contact Card ── */
+    .contact-card {
+      background: var(--card);
+      border: 1px solid var(--rule);
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-top: 1rem;
+    }
+    .contact-card p { margin: 0; font-size: .95rem; }
+    .contact-card a { color: var(--accent); text-decoration: none; font-weight: 500; }
+
+    /* ── Footer ── */
+    footer {
+      background: var(--card);
+      border-top: 1px solid var(--rule);
+      padding: 2rem;
+      text-align: center;
+      font-size: .85rem;
+      color: var(--muted);
+    }
+    footer a { color: var(--accent); text-decoration: none; }
+
+    @media (max-width: 720px) {
+      .layout { grid-template-columns: 1fr; }
+      .sidebar { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <a href="#" class="wordmark">Digi<span>Pahad</span></a>
+    <nav>
+      <a href="#privacy">Privacy Policy</a>
+      <a href="#terms">Terms of Service</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="hero-inner">
+    <span class="badge">Legal Documents</span>
+    <h1>Privacy Policy &amp;<br/>Terms of Service</h1>
+    <p>These documents govern the use of DigiPahad's AI Lead Recovery system and how we handle data received through our Instagram Business account.</p>
+    <div class="meta-row">
+      <div class="meta-item"><strong>Company</strong><br/>DigiPahad Digital Marketing Agency</div>
+      <div class="meta-item"><strong>Last Updated</strong><br/>April 9, 2026</div>
+      <div class="meta-item"><strong>Contact</strong><br/>digipahad@gmail.com</div>
+    </div>
+  </div>
+</div>
+
+<div class="layout">
+
+  <!-- Sidebar TOC -->
+  <aside class="sidebar">
+    <p class="toc-title">On this page</p>
+    <ul class="toc">
+      <div class="toc-section">
+        <div class="toc-section-label">Privacy Policy</div>
+        <li><a href="#pp-overview">Overview</a></li>
+        <li><a href="#pp-data">Data We Collect</a></li>
+        <li><a href="#pp-use">How We Use It</a></li>
+        <li><a href="#pp-sharing">Data Sharing</a></li>
+        <li><a href="#pp-retention">Retention</a></li>
+        <li><a href="#pp-rights">Your Rights</a></li>
+        <li><a href="#pp-security">Security</a></li>
+        <li><a href="#pp-contact">Contact</a></li>
+      </div>
+      <div class="toc-section">
+        <div class="toc-section-label">Terms of Service</div>
+        <li><a href="#tos-scope">Scope</a></li>
+        <li><a href="#tos-use">Acceptable Use</a></li>
+        <li><a href="#tos-ip">Intellectual Property</a></li>
+        <li><a href="#tos-liability">Liability</a></li>
+        <li><a href="#tos-changes">Changes</a></li>
+        <li><a href="#tos-contact">Contact</a></li>
+      </div>
+    </ul>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="content">
+
+    <!-- ══════════════════════════════════════════
+         PRIVACY POLICY
+    ══════════════════════════════════════════ -->
+    <div id="privacy">
+      <h1 class="doc-title">Privacy Policy</h1>
+
+      <section id="pp-overview">
+        <h2>1. Overview</h2>
+        <p>
+          DigiPahad ("we," "us," or "our") operates the <strong>AI Lead Recovery</strong> system — an internal automation tool that reads and responds to Instagram Direct Messages sent to our official business account <strong>@dgpahad</strong>.
+        </p>
+        <div class="highlight-box">
+          <strong>Important:</strong> This system is an internal tool used solely by DigiPahad to manage our own Instagram inbox. It is not a public-facing product or SaaS platform. We do not collect data from or on behalf of third parties.
+        </div>
+        <p>
+          This Privacy Policy explains what information is processed when a user sends a message to @dgpahad on Instagram, how that information is used, and how it is protected.
+        </p>
+      </section>
+
+      <section id="pp-data">
+        <h2>2. Data We Collect</h2>
+        <p>When a user sends a Direct Message to our Instagram account (@dgpahad), our system receives and stores the following data via the Meta Graph API:</p>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Data Type</th>
+              <th>Source</th>
+              <th>Purpose</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Instagram User ID</td>
+              <td>Meta webhook payload</td>
+              <td>Identify and track conversations</td>
+            </tr>
+            <tr>
+              <td>Message content (text)</td>
+              <td>Meta webhook payload</td>
+              <td>Generate AI-powered replies</td>
+            </tr>
+            <tr>
+              <td>Message timestamp</td>
+              <td>Meta webhook payload</td>
+              <td>Conversation ordering and follow-up timing</td>
+            </tr>
+            <tr>
+              <td>Message ID</td>
+              <td>Meta webhook payload</td>
+              <td>Deduplication — prevent double-processing</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <p>We do <strong>not</strong> collect:</p>
+        <ul>
+          <li>Full name, email address, or phone number (unless voluntarily shared in a message)</li>
+          <li>Profile pictures or follower data</li>
+          <li>Any data from personal (non-Business) Instagram accounts</li>
+          <li>Data from users who have not initiated contact with @dgpahad</li>
+        </ul>
+      </section>
+
+      <section id="pp-use">
+        <h2>3. How We Use the Data</h2>
+        <p>Data collected is used exclusively for the following purposes:</p>
+        <ul>
+          <li><strong>Automated responses:</strong> Message content is passed to an AI model (Anthropic Claude) to generate contextual replies about DigiPahad's services.</li>
+          <li><strong>Conversation management:</strong> Message history is stored so our team can review threads, take over conversations manually, and respond as humans when needed.</li>
+          <li><strong>Intent classification:</strong> Message text is analyzed to understand the type of inquiry (e.g., pricing, booking, complaint) to route responses appropriately.</li>
+          <li><strong>Follow-up scheduling:</strong> We may send one follow-up message within the 24-hour messaging window permitted by Meta's platform policies.</li>
+        </ul>
+
+        <div class="highlight-box">
+          <strong>AI Processing:</strong> Message content is sent to Anthropic's API for AI response generation. Anthropic's own privacy policy governs how they handle API data. We do not use your messages to train AI models.
+        </div>
+      </section>
+
+      <section id="pp-sharing">
+        <h2>4. Data Sharing &amp; Third Parties</h2>
+        <p>We do not sell, rent, or trade any user data. Data is shared only with the following service providers necessary to operate the system:</p>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Service Provider</th>
+              <th>Purpose</th>
+              <th>Data Shared</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Meta (Facebook/Instagram)</td>
+              <td>Messaging platform / webhook delivery</td>
+              <td>As required by Instagram API</td>
+            </tr>
+            <tr>
+              <td>Anthropic (Claude AI)</td>
+              <td>AI response generation</td>
+              <td>Message text only</td>
+            </tr>
+            <tr>
+              <td>Supabase</td>
+              <td>Database hosting (PostgreSQL)</td>
+              <td>Message content, user IDs, timestamps</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <p>We may disclose data if required by law or to protect the rights and safety of DigiPahad and its users.</p>
+      </section>
+
+      <section id="pp-retention">
+        <h2>5. Data Retention</h2>
+        <p>Conversation data is retained for a maximum of <strong>12 months</strong> from the date of the last message in a conversation thread. After this period, conversation records are permanently deleted from our database.</p>
+        <p>You may request earlier deletion of your data by contacting us at the email address below.</p>
+      </section>
+
+      <section id="pp-rights">
+        <h2>6. Your Rights</h2>
+        <p>As a person who has messaged our Instagram account, you have the right to:</p>
+        <ul>
+          <li><strong>Access:</strong> Request a copy of the data we hold about your conversation.</li>
+          <li><strong>Deletion:</strong> Request that your conversation data be permanently deleted.</li>
+          <li><strong>Opt out:</strong> Reply "STOP" to any message and our system will flag your conversation as opted-out and stop all automated responses.</li>
+          <li><strong>Human response:</strong> Request to speak with a human team member at any time by stating so in your message.</li>
+        </ul>
+        <p>To exercise any of these rights, contact us at <strong>digipahad@gmail.com</strong>.</p>
+      </section>
+
+      <section id="pp-security">
+        <h2>7. Security</h2>
+        <p>We take data security seriously. Our system implements the following measures:</p>
+        <ul>
+          <li>All webhook payloads from Meta are verified using HMAC-SHA256 signature validation before processing</li>
+          <li>Database access is protected with SSL encryption and role-based access control</li>
+          <li>API keys and access tokens are stored in environment variables, never in source code</li>
+          <li>Our codebase does not log or store raw access tokens in conversation logs</li>
+        </ul>
+        <p>Despite these measures, no system is completely secure. In the event of a data breach, we will notify affected users as required by applicable law.</p>
+      </section>
+
+      <section id="pp-contact">
+        <h2>8. Contact Us</h2>
+        <p>For any privacy-related questions or requests, please reach out:</p>
+        <div class="contact-card">
+          <p><strong>DigiPahad Digital Marketing Agency</strong><br/>
+          Email: <a href="mailto:digipahad@gmail.com">digipahad@gmail.com</a><br/>
+          Instagram: <a href="https://instagram.com/dgpahad" target="_blank">@dgpahad</a><br/>
+          Location: Nepal</p>
+        </div>
+      </section>
+    </div>
+
+    <hr class="divider"/>
+
+    <!-- ══════════════════════════════════════════
+         TERMS OF SERVICE
+    ══════════════════════════════════════════ -->
+    <div id="terms">
+      <h1 class="doc-title">Terms of Service</h1>
+
+      <section id="tos-scope">
+        <h2>1. Scope &amp; Acceptance</h2>
+        <p>
+          These Terms of Service ("Terms") apply to all interactions with DigiPahad's automated messaging system via our Instagram account <strong>@dgpahad</strong>.
+        </p>
+        <p>
+          By sending a Direct Message to @dgpahad on Instagram, you acknowledge that your message may be processed by an AI system as described in our Privacy Policy, and you agree to these Terms.
+        </p>
+        <div class="highlight-box">
+          <strong>Note:</strong> The AI Lead Recovery system is an internal tool used by DigiPahad to manage our own inbox. It is not a standalone product or service offered to third parties.
+        </div>
+      </section>
+
+      <section id="tos-use">
+        <h2>2. Acceptable Use</h2>
+        <p>When interacting with our Instagram account, you agree not to:</p>
+        <ul>
+          <li>Send spam, bulk messages, or automated messages to our account</li>
+          <li>Attempt to manipulate, exploit, or extract data from our automated system</li>
+          <li>Use our messaging channel for any illegal, fraudulent, or harmful purpose</li>
+          <li>Send any content that violates Instagram's Terms of Service or Community Guidelines</li>
+          <li>Impersonate any person or entity in your communications</li>
+        </ul>
+        <p>DigiPahad reserves the right to block or report accounts that violate these terms.</p>
+      </section>
+
+      <section id="tos-ai">
+        <h2>3. AI-Generated Responses</h2>
+        <p>Our system uses artificial intelligence to generate initial responses to customer inquiries. You acknowledge that:</p>
+        <ul>
+          <li>Automated responses are generated by AI and may not always be perfectly accurate</li>
+          <li>AI responses do not constitute a binding business agreement or official quote</li>
+          <li>You may request a human response at any time by stating so in your message</li>
+          <li>Final decisions regarding pricing, bookings, and services are made by DigiPahad's human team</li>
+        </ul>
+      </section>
+
+      <section id="tos-ip">
+        <h2>4. Intellectual Property</h2>
+        <p>
+          All content associated with DigiPahad — including our brand name, logo, service descriptions, and website content — is the intellectual property of DigiPahad and may not be reproduced without permission.
+        </p>
+        <p>
+          The AI Lead Recovery software is proprietary to DigiPahad. You may not reverse engineer, copy, or attempt to replicate any part of our system.
+        </p>
+      </section>
+
+      <section id="tos-liability">
+        <h2>5. Limitation of Liability</h2>
+        <p>
+          DigiPahad provides its messaging services "as is." To the maximum extent permitted by law, we are not liable for:
+        </p>
+        <ul>
+          <li>Any delays, errors, or omissions in AI-generated responses</li>
+          <li>Service interruptions due to Meta platform downtime or API changes</li>
+          <li>Any indirect, incidental, or consequential damages arising from interactions with our automated system</li>
+        </ul>
+        <p>Our total liability for any claim arising from these terms shall not exceed NPR 5,000.</p>
+      </section>
+
+      <section id="tos-changes">
+        <h2>6. Changes to These Terms</h2>
+        <p>
+          DigiPahad reserves the right to update these Terms at any time. The "Last Updated" date at the top of this page reflects the most recent revision. Continued use of our messaging services after changes constitutes acceptance of the revised Terms.
+        </p>
+        <p>For significant changes, we will endeavor to notify users via our Instagram account.</p>
+      </section>
+
+      <section id="tos-law">
+        <h2>7. Governing Law</h2>
+        <p>
+          These Terms are governed by the laws of Nepal. Any disputes arising from these Terms shall be subject to the jurisdiction of the courts of Nepal.
+        </p>
+      </section>
+
+      <section id="tos-contact">
+        <h2>8. Contact</h2>
+        <p>For questions about these Terms, contact us:</p>
+        <div class="contact-card">
+          <p><strong>DigiPahad Digital Marketing Agency</strong><br/>
+          Email: <a href="mailto:digipahad@gmail.com">digipahad@gmail.com</a><br/>
+          Instagram: <a href="https://instagram.com/dgpahad" target="_blank">@dgpahad</a><br/>
+          Location: Nepal</p>
+        </div>
+      </section>
+    </div>
+
+  </main>
+</div>
+
+<footer>
+  <p>© 2026 DigiPahad Digital Marketing Agency · Nepal ·
+    <a href="mailto:digipahad@gmail.com">digipahad@gmail.com</a>
+  </p>
+</footer>
+
+</body>
+</html>
